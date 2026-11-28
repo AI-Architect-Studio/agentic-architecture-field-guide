@@ -68,6 +68,14 @@ def verify(source_revision, destination):
             cwd=kit,
             check=True,
         )
+        runs = json.loads((observed / "runs.json").read_text(encoding="utf-8"))
+        timeout_errors = {
+            attempt["id"]: attempt["error"]
+            for attempt in runs["attempts"]
+            if attempt["caseId"] == "tool_timeout"
+        }
+        if timeout_errors != {"tool_timeout-1": "retrieval_timeout", "tool_timeout-2": None}:
+            raise ValueError("The trial must retain the original timeout and its successful retry.")
         evaluation = subprocess.run(
             ["node", "scripts/release-evidence.mjs", str(observed / "policy.json"),
              str(observed / "runs.json"), "--markdown"],

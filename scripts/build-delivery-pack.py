@@ -66,6 +66,8 @@ def build(source_revision, destination):
         for name, data in sorted(members.items()):
             info = zipfile.ZipInfo("ai-architect-client-delivery/" + name, (2026, 10, 31, 0, 0, 0))
             info.compress_type = zipfile.ZIP_DEFLATED
+            # The archived permissions are Unix metadata on every build host.
+            info.create_system = 3
             info.external_attr = 0o100644 << 16
             zf.writestr(info, data, compresslevel=9)
     with zipfile.ZipFile(archive) as zf:
