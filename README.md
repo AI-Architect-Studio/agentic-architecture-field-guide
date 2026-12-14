@@ -4,6 +4,8 @@
 
 <h1 align="center">Agentic Architecture Field Guide</h1>
 
+**Agentic Engineering** · [Run the decision replay lab](docs/agentic-engineering.md). Give a drafting worker a bounded brief, measure the cost of review and recover from a stale proposal. Runs locally with Node.js 22 or later.
+
 <p align="center">
   <strong>Design local-first and cloud-ready agent operating systems with clear runtime choices, trust boundaries, and deployment paths.</strong>
 </p>
