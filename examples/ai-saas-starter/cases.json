@@ -1,0 +1,7 @@
+[
+  {"name":"standard", "changes":{}, "status":"awaiting_review","reasons":[]},
+  {"name":"exact limit","changes":{"monthlyCashLimit":24},"status":"awaiting_review","reasons":[]},
+  {"name":"over by a cent","changes":{"monthlyCashLimit":23.99},"status":"held","reasons":["over_budget"]},
+  {"name":"no expected acceptances","changes":{"expectedAcceptanceRate":0},"status":"held","reasons":["no_expected_acceptance"]},
+  {"name":"combined hold","changes":{"monthlyCashLimit":0,"monthlyAttempts":0},"status":"held","reasons":["over_budget","no_expected_acceptance"]}
+]
